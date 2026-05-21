@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV</title>
+    <style>
+        h1 {
+            color: blue;
+            font-size: 24px;
+        }
+        p {
+            background: rgb(250, 250, 172);
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Heba Sohail Aboud</h1>
+    <h3>Intelligent Systems and Computer Engineer</h3>
+
+    <h2>About Me</h2>
+    <p>An Intelligent Systems and Computer Engineering graduate with a strong foundation in software development and artificial intelligence technologies.
+    Skilled in problem analysis and designing effective technical solutions using multiple programming languages.
+    Seeking to apply my skills in a professional environment that contributes to the development of intelligent systems and performance improvement,
+    with a continuous passion for learning and keeping up with the latest technologies.</p>
+
+    <hr>
+
+    <h2>Skills</h2>
+    <ul>
+        <li><strong>Technical Skills:</strong>
+            <ul>
+                <li>Programming Languages: Python, Java, C++</li>
+                <li>Artificial Intelligence &amp; Machine Learning (Basics)</li>
+                <li>Web Development: HTML, CSS, JavaScript</li>
+                <li>Version Control: Git</li>
+            </ul>
+        </li>
+        <li><strong>Analytical Skills:</strong>
+            <ul>
+                <li>Problem Solving</li>
+                <li>Analytical Thinking</li>
+            </ul>
+        </li>
+        <li><strong>Soft Skills:</strong>
+            <ul>
+                <li>Teamwork</li>
+                <li>Communication Skills</li>
+                <li>Time Management</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Education</h2>
+    <ol>
+        <li>I study at Al-Aqsa University in Gaza.</li>
+        <li>I graduated from Al-Jaleel Secondary School.</li>
+    </ol>
+
+    <h2>Courses</h2>
+    <table border="2">
+        <tr>
+            <th>Courses</th>
+            <th>Year</th>
+        </tr>
+        <tr>
+            <td>International Computer Driving License (ICDL)</td>
+            <td>2021</td>
+        </tr>
+        <tr>
+            <td>Training of Trainers (TOT)</td>
+            <td>2023</td>
+        </tr>
+        <tr>
+            <td>Java Programming – OOP Concepts – Projects</td>
+            <td>2025</td>
+        </tr>
+    </table>
+
+    <h2>Contact Information</h2>
+    <p>Email: hebaabood58@gmail.com</p>
+    <p>Location: Gaza, Palestine</p>
+
+</body>
+</html>

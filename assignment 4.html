@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1612;
+            --paper: #f5f0e8;
+            --accent: #8b3a2a;
+            --muted: #7a7060;
+            --line: #d4c9b0;
+            --bg: #ece7db;
+        }
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        body {
+            background-color: var(--bg);
+            font-family: 'DM Mono', monospace;
+            color: var(--ink);
+            min-height: 100vh;
+            padding: 3rem 1.5rem;
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 39px,
+                rgba(139,58,42,0.06) 39px,
+                rgba(139,58,42,0.06) 40px
+            );
+        }
+ 
+        /* ── Page wrapper ── */
+        body > h1:first-of-type {
+            /* will be inside the flow below */
+        }
+ 
+        /* Wrap everything in a card via body styling */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+ 
+        h1, h2, h3, p, hr, ul, ol, table {
+            width: 100%;
+            max-width: 780px;
+        }
+ 
+        /* ── White card background trick using h1 as start ── */
+        h1 {
+            background: var(--paper);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            color: var(--ink);
+            padding: 3.5rem 3.5rem 0.5rem;
+            margin-top: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.10), 4px 4px 0 var(--accent);
+            border: 1px solid var(--line);
+            border-bottom: none;
+            animation: fadeUp 0.5s ease both;
+        }
+ 
+        h3 {
+            background: var(--paper);
+            font-family: 'DM Mono', monospace;
+            font-weight: 300;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding: 0 3.5rem 2.5rem;
+            max-width: 780px;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            border-bottom: 2px solid var(--ink);
+            animation: fadeUp 0.5s 0.1s ease both;
+        }
+ 
+        hr {
+            border: none;
+            border-top: 1px solid var(--line);
+            background: var(--paper);
+            padding: 0 3.5rem;
+            margin: 0;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+ 
+        h2 {
+            background: var(--paper);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: var(--ink);
+            padding: 2.4rem 3.5rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            animation: fadeUp 0.5s ease both;
+        }
+ 
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 2px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+ 
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+ 
+        p {
+            background: var(--paper);
+            font-size: 0.78rem;
+            line-height: 1.9;
+            color: var(--muted);
+            padding: 0 3.5rem 2rem;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+ 
+        /* About paragraph special left border */
+        p:first-of-type {
+            padding-left: calc(3.5rem + 1.6rem);
+            border-left: 1px solid var(--line);
+            box-shadow: inset 2px 0 0 var(--line);
+        }
+ 
+        /* ── Lists (Skills) ── */
+        ul {
+            background: var(--paper);
+            padding: 0 3.5rem 2rem;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+ 
+        ul > li {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            padding: 1.2rem 1.2rem 1.2rem 1.4rem;
+            border-left: 3px solid var(--accent);
+            font-size: 0.78rem;
+        }
+ 
+        ul > li > strong {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            color: var(--ink);
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+ 
+        ul > li > ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 0;
+            border: none;
+            background: transparent;
+        }
+ 
+        ul > li > ul > li {
+            background: transparent;
+            border: none;
+            padding: 0.15rem 0;
+            font-size: 0.7rem;
+            color: var(--muted);
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-start;
+        }
+ 
+        ul > li > ul > li::before {
+            content: '–';
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+ 
+        /* ── Ordered list (Education) ── */
+        ol {
+            background: var(--paper);
+            padding: 0 3.5rem 2rem;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            counter-reset: edu-counter;
+        }
+ 
+        ol > li {
+            font-size: 0.78rem;
+            color: var(--muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            line-height: 1.7;
+            counter-increment: edu-counter;
+        }
+ 
+        ol > li::before {
+            content: counter(edu-counter);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--line);
+            line-height: 1;
+            flex-shrink: 0;
+            min-width: 1.5rem;
+            text-align: right;
+        }
+ 
+        /* ── Table ── */
+        table {
+            background: var(--paper);
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-top: none;
+        }
+ 
+        thead tr {
+            background: var(--ink);
+        }
+ 
+        th {
+            font-family: 'DM Mono', monospace;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            padding: 0.8rem 1.2rem;
+            text-align: left;
+            color: var(--paper);
+        }
+ 
+        td {
+            padding: 0.75rem 1.2rem;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+        }
+ 
+        tr:last-child td {
+            border-bottom: none;
+        }
+ 
+        tbody tr:hover td {
+            background: var(--bg);
+            color: var(--ink);
+        }
+ 
+        /* Contact paragraphs — last two */
+        p:last-of-type,
+        p:nth-last-of-type(2) {
+            padding-bottom: 0.4rem;
+        }
+ 
+        /* Last element closes the card */
+        p:last-of-type {
+            padding-bottom: 3.5rem;
+            border-bottom: none;
+            box-shadow:
+                0 2px 4px rgba(0,0,0,0.06),
+                0 8px 32px rgba(0,0,0,0.10),
+                4px 4px 0 var(--accent);
+            position: relative;
+        }
+ 
+        p:last-of-type::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent) 0%, #c8614e 60%, var(--line) 100%);
+        }
+ 
+        /* ── Animations ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+ 
+        h2, p, ul, ol, table {
+            animation: fadeUp 0.5s ease both;
+        }
+ 
+        /* ── Responsive ── */
+        @media (max-width: 580px) {
+            h1, h3, h2, p, ul, ol, table {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            ul { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Heba Sohail Aboud</h1>
+    <h3>Intelligent Systems and Computer Engineer</h3>
+    <h2>About Me</h2>
+    <p>An Intelligent Systems and Computer Engineering graduate with a strong foundation in software development and artificial intelligence technologies.
+    Skilled in problem analysis and designing effective technical solutions using multiple programming languages.
+    Seeking to apply my skills in a professional environment that contributes to the development of intelligent systems and performance improvement,
+    with a continuous passion for learning and keeping up with the latest technologies.</p>
+    <hr>
+    <h2>Skills</h2>
+    <ul>
+        <li><strong>Technical Skills:</strong>
+            <ul>
+                <li>Programming Languages: Python, Java, C++</li>
+                <li>Artificial Intelligence &amp; Machine Learning (Basics)</li>
+                <li>Web Development: HTML, CSS, JavaScript</li>
+                <li>Version Control: Git</li>
+            </ul>
+        </li>
+        <li><strong>Analytical Skills:</strong>
+            <ul>
+                <li>Problem Solving</li>
+                <li>Analytical Thinking</li>
+            </ul>
+        </li>
+        <li><strong>Soft Skills:</strong>
+            <ul>
+                <li>Teamwork</li>
+                <li>Communication Skills</li>
+                <li>Time Management</li>
+            </ul>
+        </li>
+    </ul>
+    <h2>Education</h2>
+    <ol>
+        <li>I study at Al-Aqsa University in Gaza.</li>
+        <li>I graduated from Al-Jaleel Secondary School.</li>
+    </ol>
+    <h2>Courses</h2>
+    <table border="2">
+        <tr>
+            <th>Courses</th>
+            <th>Year</th>
+        </tr>
+        <tr>
+            <td>International Computer Driving License (ICDL)</td>
+            <td>2021</td>
+        </tr>
+        <tr>
+            <td>Training of Trainers (TOT)</td>
+            <td>2023</td>
+        </tr>
+        <tr>
+            <td>Java Programming – OOP Concepts – Projects</td>
+            <td>2025</td>
+        </tr>
+        <tr>
+            <td> Artifical Intellgece & Prompt Engineering  </td>
+            <td>2025</td>
+        </tr>
+    </table>
+    <h2>Contact Information</h2>
+    <p>Email: hebaabood58@gmail.com</p>
+    <p>Location: Gaza, Palestine</p>
+</body>
+</html>
